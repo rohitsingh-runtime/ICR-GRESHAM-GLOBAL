@@ -1,5 +1,5 @@
 import { auth } from "@/lib/auth";
-import type { Role } from "@prisma/client";
+import type { Role } from "@/generated/prisma";
 import { NextResponse } from "next/server";
 
 export async function getSession() {

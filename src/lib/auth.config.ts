@@ -1,6 +1,6 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import type { Role } from "@prisma/client";
+import type { Role } from "@/generated/prisma";
 
 // Lightweight auth config — NO prisma import (edge-safe)
 // The actual DB lookup happens in the Credentials authorize function which runs on Node.js 
