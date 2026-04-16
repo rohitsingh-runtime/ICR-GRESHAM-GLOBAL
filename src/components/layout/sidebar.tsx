@@ -23,6 +23,7 @@ const navConfig = {
   ],
   EXEC_MANAGER: [
     { href: "/executive", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/executive/users", label: "User Management", icon: Users },
     { href: "/executive/reports", label: "Reports", icon: FileText },
   ],
   UNIVERSITY_COUNTERPART: [

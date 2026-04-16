@@ -28,7 +28,14 @@ export async function GET(req: NextRequest) {
   if (from || to) {
     where.date = {};
     if (from) (where.date as Record<string, unknown>).gte = new Date(from);
-    if (to) (where.date as Record<string, unknown>).lte = new Date(to);
+    if (to) {
+      const toDate = new Date(to);
+      // If 'to' is just a date (no time component), set to end of day
+      if (to.length === 10) {
+        toDate.setHours(23, 59, 59, 999);
+      }
+      (where.date as Record<string, unknown>).lte = toDate;
+    }
   }
 
   const [activities, total] = await Promise.all([

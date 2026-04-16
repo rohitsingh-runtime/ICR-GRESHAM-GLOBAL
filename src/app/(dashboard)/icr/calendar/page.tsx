@@ -53,11 +53,19 @@ export default function CalendarPage() {
     else setMonth(m => m + 1);
   };
 
+  // Use local date format to avoid UTC date-shift issues
+  const toDateKey = (d: Date) => {
+    const yy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    return `${yy}-${mm}-${dd}`;
+  };
+
   const isCurrentMonth = year === now.getFullYear() && month === now.getMonth() + 1;
   const days = generateCalendarDays(year, month);
-  const today = now.toISOString().split("T")[0];
+  const today = toDateKey(now);
 
-  const isToday = (date: Date) => date.toISOString().split("T")[0] === today;
+  const isToday = (date: Date) => toDateKey(date) === today;
   const isFuture = (date: Date) => {
     const d = new Date(date); d.setHours(0, 0, 0, 0);
     const t = new Date(); t.setHours(0, 0, 0, 0);
@@ -161,7 +169,7 @@ export default function CalendarPage() {
           ) : (
             <div className="grid grid-cols-7 gap-1">
               {days.map(({ date, currentMonth }, idx) => {
-                const key = date.toISOString().split("T")[0];
+                const key = toDateKey(date);
                 const dayData = calendar[key];
                 const _isToday = isToday(date);
                 const _isFuture = isFuture(date);
